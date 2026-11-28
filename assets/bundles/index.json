@@ -3594,14 +3594,6 @@
    "pipelineVersion": "pg-2+a411dbd2"
   },
   {
-   "asset": "zh_zhuangzi",
-   "slug": "zh-zhuangzi",
-   "label": "Čuang-c' (Zhuangzi, překlad H. A. Giles)",
-   "sourceLanguage": "lzh",
-   "nodes": 35,
-   "pipelineVersion": "pg-2+099fdb12"
-  },
-  {
    "asset": "zh_zhuangzi_lzh",
    "slug": "zh-zhuangzi-lzh",
    "label": "Čuang-c' (originál)",

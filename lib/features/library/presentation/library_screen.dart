@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +7,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/database/app_database.dart';
 import '../../reader/data/bundle_loader.dart';
 import '../../reader/domain/reader_notifier.dart';
+import '../domain/catalog_entry.dart';
+import 'book_cover.dart';
 
 part 'library_screen.g.dart';
 
@@ -17,175 +17,302 @@ Future<List<Book>> localBooks(Ref ref) {
   return ref.watch(appDatabaseProvider).allBooks();
 }
 
-/// Bundles shipped as Flutter assets: (asset file name, button label).
-/// The book slug in the manifest is the asset name with hyphens instead of
-/// underscores (e.g. dao_de_jing.json -> dao-de-jing).
-///
-/// The list comes from `assets/bundles/index.json`, written by
-/// `rag/kindlify_sync.py` in WorldLibraryProject — new works from the
-/// library show up without touching Dart. The two hand-written demos are
-/// the fallback when the index is missing or unreadable.
+/// The two hand-written demos — the fallback when `index.json` is missing
+/// or unreadable. The book slug is the asset name with hyphens.
 const _fallbackBundles = [
-  ('dao_de_jing', 'Tao Te Ťing'),
-  ('analects', 'Hovory (Konfucius)'),
+  CatalogEntry(
+    asset: 'dao_de_jing',
+    slug: 'dao-de-jing',
+    label: 'Tao Te Ťing',
+    sourceLanguage: 'zh',
+  ),
+  CatalogEntry(
+    asset: 'analects',
+    slug: 'analects',
+    label: 'Hovory (Konfucius)',
+    sourceLanguage: 'zh',
+  ),
 ];
 
-final bundledBooksProvider = FutureProvider<List<(String, String)>>((
-  ref,
-) async {
+/// Works shipped as Flutter assets, from `assets/bundles/index.json`
+/// (written by `rag/kindlify_sync.py` in WorldLibraryProject) — new works
+/// from the library show up without touching Dart.
+final bundledBooksProvider = FutureProvider<List<CatalogEntry>>((ref) async {
   try {
-    final index =
-        jsonDecode(await rootBundle.loadString('assets/bundles/index.json'))
-            as Map<String, dynamic>;
-    final entries = [
-      for (final e in index['bundles'] as List<dynamic>)
-        ((e as Map<String, dynamic>)['asset'] as String, e['label'] as String),
-    ];
+    final entries = CatalogEntry.parseIndex(
+      await rootBundle.loadString('assets/bundles/index.json'),
+    );
     return entries.isEmpty ? _fallbackBundles : entries;
   } catch (_) {
     return _fallbackBundles;
   }
 });
 
-class LibraryScreen extends ConsumerWidget {
+class LibraryScreen extends ConsumerStatefulWidget {
   const LibraryScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LibraryScreen> createState() => _LibraryScreenState();
+}
+
+class _LibraryScreenState extends ConsumerState<LibraryScreen> {
+  final _search = TextEditingController();
+  String _query = '';
+
+  @override
+  void initState() {
+    super.initState();
+    // Listen to the controller, not onChanged, so programmatic changes
+    // (clear button, tests) filter the grid too.
+    _search.addListener(() {
+      if (_search.text != _query) setState(() => _query = _search.text);
+    });
+  }
+
+  String? _language;
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final booksAsync = ref.watch(localBooksProvider);
+    final catalog = ref.watch(bundledBooksProvider).value ?? _fallbackBundles;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Kindlify')),
+      appBar: AppBar(
+        title: const Text('Kindlify'),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(64),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: TextField(
+              key: const Key('library-search'),
+              controller: _search,
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: 'Hledat dílo nebo autora',
+                prefixIcon: const Icon(Icons.search),
+                suffixIcon: _query.isEmpty
+                    ? null
+                    : IconButton(
+                        tooltip: 'Smazat',
+                        icon: const Icon(Icons.close),
+                        onPressed: () {
+                          _search.clear();
+                        },
+                      ),
+                isDense: true,
+                filled: true,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(28),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
       body: booksAsync.when(
-        data: (books) {
-          if (books.isEmpty) {
-            return _EmptyLibrary(
-              onLoadDemo: (asset) => _loadDemo(context, ref, asset),
-            );
-          }
-          return _BookGrid(
-            books: books,
-            onLoadDemo: (asset) => _loadDemo(context, ref, asset),
-          );
-        },
+        data: (books) => _buildLibrary(context, books, catalog),
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Chyba: $e')),
       ),
     );
   }
 
-  Future<void> _loadDemo(
-    BuildContext context,
-    WidgetRef ref,
-    String assetName,
-  ) async {
-    final messenger = ScaffoldMessenger.of(context);
-
-    messenger.showSnackBar(
-      const SnackBar(
-        content: Text('Načítám ukázkovou knihu…'),
-        duration: Duration(seconds: 10),
-      ),
-    );
-
-    try {
-      await ref.read(bundleLoaderProvider).loadFromAssets(assetName);
-      ref.invalidate(localBooksProvider);
-      messenger.hideCurrentSnackBar();
-      final slug = assetName.replaceAll('_', '-');
-      if (context.mounted) context.push('/reader/$slug');
-    } catch (e) {
-      messenger.hideCurrentSnackBar();
-      messenger.showSnackBar(SnackBar(content: Text('Chyba: $e')));
-    }
+  bool _matches(String title, String? author, String language) {
+    if (_language != null && language != _language) return false;
+    if (_query.trim().isEmpty) return true;
+    final q = foldForSearch(_query.trim());
+    return foldForSearch(title).contains(q) ||
+        (author != null && foldForSearch(author).contains(q));
   }
-}
 
-class _DemoButtons extends ConsumerWidget {
-  const _DemoButtons({required this.onLoadDemo});
+  bool _matchesEntry(CatalogEntry? e) =>
+      e != null && _matches(e.label, e.author, e.sourceLanguage);
 
-  final ValueChanged<String> onLoadDemo;
+  Widget _buildLibrary(
+    BuildContext context,
+    List<Book> books,
+    List<CatalogEntry> catalog,
+  ) {
+    final bySlug = {for (final e in catalog) e.slug: e};
+    final downloadedSlugs = {for (final b in books) b.slug};
+    final mine = [
+      for (final b in books)
+        if (_matches(b.title, bySlug[b.slug]?.author, b.sourceLanguage) ||
+            _matchesEntry(bySlug[b.slug]))
+          b,
+    ];
+    final rest = [
+      for (final e in catalog)
+        if (!downloadedSlugs.contains(e.slug) &&
+            _matches(e.label, e.author, e.sourceLanguage))
+          e,
+    ];
+    final languages = _languageCounts(catalog);
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final bundles = ref.watch(bundledBooksProvider).value ?? _fallbackBundles;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (final (asset, label) in bundles)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: OutlinedButton.icon(
-              onPressed: () => onLoadDemo(asset),
-              icon: const Icon(Icons.add),
-              label: Text('Načíst $label'),
+    const grid = SliverGridDelegateWithMaxCrossAxisExtent(
+      maxCrossAxisExtent: 180,
+      childAspectRatio: 2 / 3,
+      mainAxisSpacing: 12,
+      crossAxisSpacing: 12,
+    );
+    const pad = EdgeInsets.symmetric(horizontal: 16);
+
+    return CustomScrollView(
+      slivers: [
+        if (languages.length > 1)
+          SliverToBoxAdapter(
+            child: SizedBox(
+              height: 48,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                children: [
+                  _languageChip(null, 'Vše', catalog.length),
+                  for (final (code, n) in languages)
+                    _languageChip(code, languageName(code), n),
+                ],
+              ),
             ),
           ),
+        if (mine.isNotEmpty) ...[
+          _header(context, 'Moje knihy'),
+          SliverPadding(
+            padding: pad,
+            sliver: SliverGrid.builder(
+              gridDelegate: grid,
+              itemCount: mine.length,
+              itemBuilder: (context, i) {
+                final b = mine[i];
+                final e = bySlug[b.slug];
+                return BookCover(
+                  key: ValueKey('mine-${b.slug}'),
+                  title: b.title,
+                  author: e?.author,
+                  language: b.sourceLanguage,
+                  coverAsset: e?.coverAsset,
+                  downloaded: true,
+                  onTap: () => _open(b.slug),
+                );
+              },
+            ),
+          ),
+        ],
+        _header(
+          context,
+          books.isEmpty ? 'Knihovna' : 'Další díla',
+          trailing: '${rest.length}',
+        ),
+        if (rest.isEmpty)
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.all(32),
+              child: Text(
+                'Nic nenalezeno',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+          )
+        else
+          SliverPadding(
+            padding: pad,
+            sliver: SliverGrid.builder(
+              gridDelegate: grid,
+              itemCount: rest.length,
+              itemBuilder: (context, i) {
+                final e = rest[i];
+                return BookCover(
+                  key: ValueKey('catalog-${e.asset}'),
+                  title: e.label,
+                  author: e.author,
+                  language: e.sourceLanguage,
+                  coverAsset: e.coverAsset,
+                  onTap: () => _loadBundled(e),
+                );
+              },
+            ),
+          ),
+        const SliverToBoxAdapter(child: SizedBox(height: 24)),
       ],
     );
   }
-}
 
-class _EmptyLibrary extends StatelessWidget {
-  const _EmptyLibrary({required this.onLoadDemo});
+  /// Languages present in the catalog, most works first.
+  List<(String, int)> _languageCounts(List<CatalogEntry> catalog) {
+    final counts = <String, int>{};
+    for (final e in catalog) {
+      if (e.sourceLanguage.isEmpty) continue;
+      counts[e.sourceLanguage] = (counts[e.sourceLanguage] ?? 0) + 1;
+    }
+    return [for (final MapEntry(:key, :value) in counts.entries) (key, value)]
+      ..sort((a, b) => b.$2.compareTo(a.$2));
+  }
 
-  final ValueChanged<String> onLoadDemo;
+  Widget _languageChip(String? code, String label, int count) {
+    return Padding(
+      padding: const EdgeInsets.only(right: 8, top: 4, bottom: 8),
+      child: ChoiceChip(
+        label: Text('$label $count'),
+        selected: _language == code,
+        onSelected: (_) => setState(() => _language = code),
+      ),
+    );
+  }
 
-  @override
-  Widget build(BuildContext context) {
-    // Scrollable: the library index lists dozens of works, which would
-    // overflow a plain centered Column.
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+  Widget _header(BuildContext context, String title, {String? trailing}) {
+    final theme = Theme.of(context);
+    return SliverToBoxAdapter(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+        child: Row(
           children: [
-            Icon(
-              Icons.menu_book_outlined,
-              size: 72,
-              color: Theme.of(context).colorScheme.outlineVariant,
-            ),
-            const SizedBox(height: 16),
-            Text(
-              'Žádné knihy',
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
+            Expanded(child: Text(title, style: theme.textTheme.titleMedium)),
+            if (trailing != null)
+              Text(
+                trailing,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
-            ),
-            const SizedBox(height: 24),
-            _DemoButtons(onLoadDemo: onLoadDemo),
           ],
         ),
       ),
     );
   }
-}
 
-class _BookGrid extends StatelessWidget {
-  const _BookGrid({required this.books, required this.onLoadDemo});
+  /// Drops the search focus before leaving: a field that stays focused
+  /// under the reader route keeps a stale text-input connection, and the
+  /// keyboard would pop up again on return.
+  void _open(String slug) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    context.push('/reader/$slug');
+  }
 
-  final List<Book> books;
-  final ValueChanged<String> onLoadDemo;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        ...books.map(
-          (b) => Card(
-            child: ListTile(
-              title: Text(b.title),
-              subtitle: Text('${b.sourceLanguage} · ${b.script}'),
-              trailing: const Icon(Icons.arrow_forward_ios, size: 16),
-              onTap: () => context.push('/reader/${b.slug}'),
-            ),
-          ),
-        ),
-        const SizedBox(height: 24),
-        _DemoButtons(onLoadDemo: onLoadDemo),
-      ],
+  Future<void> _loadBundled(CatalogEntry entry) async {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text('Načítám ${entry.label}…'),
+        duration: const Duration(seconds: 10),
+      ),
     );
+    try {
+      await ref.read(bundleLoaderProvider).loadFromAssets(entry.asset);
+      ref.invalidate(localBooksProvider);
+      messenger.hideCurrentSnackBar();
+      if (mounted) _open(entry.slug);
+    } catch (e) {
+      messenger.hideCurrentSnackBar();
+      messenger.showSnackBar(SnackBar(content: Text('Chyba: $e')));
+    }
   }
 }

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:kindlify/features/library/presentation/book_cover.dart';
 import 'package:kindlify/features/reader/presentation/widgets/word_bubble.dart';
 import 'package:kindlify/main.dart' as app;
 
@@ -56,11 +57,18 @@ Future<void> tapChip(WidgetTester tester, String label) async {
           matching: find.byType(Scrollable),
         )
         .first;
-    await tester.scrollUntilVisible(finder, 150,
-        scrollable: scrollable, maxScrolls: 50);
+    await tester.scrollUntilVisible(
+      finder,
+      150,
+      scrollable: scrollable,
+      maxScrolls: 50,
+    );
   }
-  await pumpUntil(tester, () => finder.evaluate().isNotEmpty,
-      description: 'chip "$label" appears');
+  await pumpUntil(
+    tester,
+    () => finder.evaluate().isNotEmpty,
+    description: 'chip "$label" appears',
+  );
   await tester.ensureVisible(finder.first);
   await tester.tap(finder.first, warnIfMissed: false);
   await tester.pump(const Duration(milliseconds: 200));
@@ -70,8 +78,11 @@ Future<void> tapBubble(WidgetTester tester, String term) async {
   // The cloud briefly shows a spinner whenever reader state changes —
   // wait for the bubble to (re)build before tapping.
   final finder = find.widgetWithText(WordBubble, term);
-  await pumpUntil(tester, () => finder.evaluate().isNotEmpty,
-      description: 'bubble "$term" appears');
+  await pumpUntil(
+    tester,
+    () => finder.evaluate().isNotEmpty,
+    description: 'bubble "$term" appears',
+  );
   await tester.tap(finder.first, warnIfMissed: false);
   await tester.pump(const Duration(milliseconds: 600));
 }
@@ -98,6 +109,38 @@ Future<void> tapSummaryLink(WidgetTester tester, String linkText) async {
   await tester.pump(const Duration(milliseconds: 200));
 }
 
+/// Opens a work from the library grid: types its title into the search
+/// field so the cover is on screen among 1 000+ works, then taps it.
+Future<void> openFromLibrary(WidgetTester tester, String label) async {
+  final search = find.byKey(const Key('library-search'));
+  await pumpUntil(
+    tester,
+    () => search.evaluate().isNotEmpty,
+    description: 'library search field',
+  );
+  // Set the controller directly: after a pageBack on macOS, enterText
+  // keeps writing into a stale text-input connection and the field never
+  // changes. Typing itself is covered by test/library_test.dart.
+  tester.widget<TextField>(search).controller!.text = label;
+  await tester.pump(const Duration(milliseconds: 300));
+  // A book already in "Moje knihy" shows its stored title, not the index
+  // label, so tap the first cover the search left on screen.
+  final cover = find.byType(BookCover);
+  await pumpUntil(
+    tester,
+    () => cover.evaluate().isNotEmpty,
+    description: 'library shows "$label"',
+  );
+  final covers = cover
+      .evaluate()
+      .map((e) => (e.widget as BookCover).title)
+      .take(5)
+      .join(' | ');
+  debugPrint('STEP library search "$label" → $covers');
+  await tester.tap(cover.first);
+  await tester.pump(const Duration(milliseconds: 500));
+}
+
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -109,8 +152,9 @@ void main() {
     }
   }
 
-  testWidgets('summary reacts to breadcrumb × intent; analects loads',
-      (tester) async {
+  testWidgets('summary reacts to breadcrumb × intent; analects loads', (
+    tester,
+  ) async {
     app.main();
     await tester.pump(const Duration(seconds: 1));
 
@@ -120,8 +164,8 @@ void main() {
       tester,
       () =>
           find.text('Tao Te Ťing (道德經)').evaluate().isNotEmpty ||
-          find.text('Načíst Tao Te Ťing').evaluate().isNotEmpty,
-      description: 'library shows Tao Te Ťing tile or demo button',
+          find.text('Tao Te Ťing').evaluate().isNotEmpty,
+      description: 'library shows Tao Te Ťing (mine or catalog)',
     );
     await shot('01-library');
     final tile = find.text('Tao Te Ťing (道德經)');
@@ -130,7 +174,7 @@ void main() {
       await tester.tap(tile);
     } else {
       debugPrint('STEP library: empty, loading demo bundle');
-      await tester.tap(find.text('Načíst Tao Te Ťing'));
+      await tester.tap(find.text('Tao Te Ťing').first);
     }
     await tester.pump(const Duration(milliseconds: 300));
 
@@ -140,13 +184,18 @@ void main() {
       () => summaryContains(tester, 'taoistické filozofie'),
       description: 'root summary appears after ensureFresh re-import',
     );
-    debugPrint('STEP root summary: ${currentSummary(tester).substring(0, 80)}…');
+    debugPrint(
+      'STEP root summary: ${currentSummary(tester).substring(0, 80)}…',
+    );
     await shot('02-root-summary');
 
     // --- Chapter that had NO summary in demo-1.0 → proves re-import + data.
     await tapChip(tester, '道 Tao (1–37)');
-    await pumpUntil(tester, () => summaryContains(tester, 'Kniha Taa'),
-        description: 'section_tao summary');
+    await pumpUntil(
+      tester,
+      () => summaryContains(tester, 'Kniha Taa'),
+      description: 'section_tao summary',
+    );
     await tapChip(tester, 'Kap. 3 — Nevládnutí touze');
     await pumpUntil(
       tester,
@@ -252,14 +301,7 @@ void main() {
     // --- Back to library, load the second demo book (Analects).
     await tester.pageBack();
     await tester.pump(const Duration(milliseconds: 500));
-    await pumpUntil(
-      tester,
-      () => find.text('Načíst Hovory (Konfucius)').evaluate().isNotEmpty,
-      description: 'library shows Analects demo button',
-    );
-    await tester.ensureVisible(find.text('Načíst Hovory (Konfucius)'));
-    await tester.tap(find.text('Načíst Hovory (Konfucius)'));
-    await tester.pump(const Duration(milliseconds: 500));
+    await openFromLibrary(tester, 'Hovory (Konfucius)');
     await pumpUntil(
       tester,
       () => summaryContains(tester, 'Konfucia'),
@@ -276,25 +318,11 @@ void main() {
 
     // --- Back to library, load a bundle exported from the library corpus
     // (rag/kindlify_sync.py), listed via assets/bundles/index.json.
-    const exported = "Načíst Tao te ťing — Lao-c'";
+    const exported = "Tao te ťing — Lao-c'";
     await tester.pageBack();
     await tester.pump(const Duration(milliseconds: 500));
-    await pumpUntil(
-      tester,
-      () => find.text(exported).evaluate().isNotEmpty,
-      description: 'library lists exported bundle from index.json',
-    );
-    // The index lists dozens of works; scroll the library list until the
-    // button is actually on screen (ensureVisible alone missed it at 80).
-    await tester.scrollUntilVisible(
-      find.text(exported),
-      300,
-      scrollable: find.byType(Scrollable).first,
-    );
-    await tester.pump(const Duration(milliseconds: 300));
     final importWatch = Stopwatch()..start();
-    await tester.tap(find.text(exported));
-    await tester.pump(const Duration(milliseconds: 500));
+    await openFromLibrary(tester, exported);
     await pumpUntil(
       tester,
       // The root summary is regenerated by the library (enrich_works), so
@@ -303,7 +331,9 @@ void main() {
       timeout: const Duration(seconds: 60),
       description: 'exported bundle root summary appears',
     );
-    debugPrint('STEP exported bundle imported in ${importWatch.elapsedMilliseconds} ms');
+    debugPrint(
+      'STEP exported bundle imported in ${importWatch.elapsedMilliseconds} ms',
+    );
     await pumpUntil(
       tester,
       () => find.widgetWithText(WordBubble, "Lao-c'").evaluate().isNotEmpty,
@@ -318,46 +348,61 @@ void main() {
 
     // --- Reading mode on the Greek New Testament: chapter → original text,
     // then a verse passage (leaf) with its Czech gloss.
-    const mark = 'Načíst Evangelium podle Marka';
     await tester.pageBack();
     await tester.pump(const Duration(milliseconds: 500));
-    await pumpUntil(tester, () => find.text(mark).evaluate().isNotEmpty,
-        description: 'library lists Mark');
-    await tester.scrollUntilVisible(find.text(mark), 300,
-        scrollable: find.byType(Scrollable).first);
-    await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.text(mark));
-    await tester.pump(const Duration(milliseconds: 500));
+    await openFromLibrary(tester, 'Evangelium podle Marka');
     final chapter1 = find.textContaining('Začátek Ježíšovy služby');
-    await pumpUntil(tester, () => chapter1.evaluate().isNotEmpty,
-        timeout: const Duration(seconds: 60), description: 'Mark chapter chips');
+    await pumpUntil(
+      tester,
+      () => chapter1.evaluate().isNotEmpty,
+      timeout: const Duration(seconds: 60),
+      description: 'Mark chapter chips',
+    );
     await tester.tap(chapter1.first);
     await tester.pump(const Duration(milliseconds: 600));
-    await pumpUntil(tester, () => summaryContains(tester, 'Jan'),
-        description: 'Mark 1 long summary');
+    await pumpUntil(
+      tester,
+      () => summaryContains(tester, 'Jan'),
+      description: 'Mark 1 long summary',
+    );
     final toggle = find.byTooltip('Originál');
-    await pumpUntil(tester, () => toggle.evaluate().isNotEmpty,
-        description: 'reading-mode toggle offered for a book with text');
+    await pumpUntil(
+      tester,
+      () => toggle.evaluate().isNotEmpty,
+      description: 'reading-mode toggle offered for a book with text',
+    );
     await tester.tap(toggle);
     await tester.pump(const Duration(milliseconds: 600));
     bool originalShows(String needle) => find
         .byType(SelectableText)
         .evaluate()
         .any((e) => ((e.widget as SelectableText).data ?? '').contains(needle));
-    await pumpUntil(tester, () => originalShows('ΑΡΧΗ τοῦ εὐαγγελίου'),
-        description: 'Greek text of Mark 1');
+    await pumpUntil(
+      tester,
+      () => originalShows('ΑΡΧΗ τοῦ εὐαγγελίου'),
+      description: 'Greek text of Mark 1',
+    );
     debugPrint('STEP reading mode shows Greek original of Mark 1');
     final leaf = find.text('1,1–12');
-    await pumpUntil(tester, () => leaf.evaluate().isNotEmpty,
-        description: 'verse passage chip 1,1–12');
+    await pumpUntil(
+      tester,
+      () => leaf.evaluate().isNotEmpty,
+      description: 'verse passage chip 1,1–12',
+    );
     await tester.tap(leaf.first);
     await tester.pump(const Duration(milliseconds: 600));
-    await pumpUntil(tester, () => originalShows('ΑΡΧΗ') && !originalShows('Καφαρναούμ'),
-        description: 'passage text only (not the whole chapter)');
+    await pumpUntil(
+      tester,
+      () => originalShows('ΑΡΧΗ') && !originalShows('Καφαρναούμ'),
+      description: 'passage text only (not the whole chapter)',
+    );
     await tester.tap(find.byTooltip('Souhrn'));
     await tester.pump(const Duration(milliseconds: 600));
-    await pumpUntil(tester, () => summaryContains(tester, 'Úryvek'),
-        description: 'passage gloss as summary');
+    await pumpUntil(
+      tester,
+      () => summaryContains(tester, 'Úryvek'),
+      description: 'passage gloss as summary',
+    );
     debugPrint('STEP verse passage 1,1–12: Greek text + Czech gloss');
   });
 }

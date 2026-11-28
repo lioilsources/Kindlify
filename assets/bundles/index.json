@@ -570,6 +570,22 @@
    "pipelineVersion": "pg-2+2c751440"
   },
   {
+   "asset": "zh_hanfeizi",
+   "slug": "zh-hanfeizi",
+   "label": "Chan Fej-c'",
+   "sourceLanguage": "lzh",
+   "nodes": 360,
+   "pipelineVersion": "pg-2+51315460"
+  },
+  {
+   "asset": "zh_huainanzi",
+   "slug": "zh-huainanzi",
+   "label": "Chuaj-nan-c'",
+   "sourceLanguage": "lzh",
+   "nodes": 22,
+   "pipelineVersion": "pg-2+41bebd17"
+  },
+  {
    "asset": "lat_phi0119_phi007",
    "slug": "lat-phi0119-phi007",
    "label": "Cistellaria",
@@ -656,6 +672,14 @@
    "sourceLanguage": "lat",
    "nodes": 26,
    "pipelineVersion": "pg-2+09876a9b"
+  },
+  {
+   "asset": "zh_zuozhuan",
+   "slug": "zh-zuozhuan",
+   "label": "Cuo-čuan (Letopisy jara a podzimu s Cuovým komentářem)",
+   "sourceLanguage": "lzh",
+   "nodes": 13,
+   "pipelineVersion": "pg-2+7889f1db"
   },
   {
    "asset": "lat_stoa0045_stoa005",
@@ -1730,6 +1754,14 @@
    "pipelineVersion": "pg-2+231d3ada"
   },
   {
+   "asset": "zh_yijing",
+   "slug": "zh-yijing",
+   "label": "I-ťing (Kniha proměn)",
+   "sourceLanguage": "lzh",
+   "nodes": 94,
+   "pipelineVersion": "pg-2+a0693174"
+  },
+  {
    "asset": "lat_phi0474_phi005",
    "slug": "lat-phi0474-phi005",
    "label": "In C. Verrem",
@@ -1930,6 +1962,14 @@
    "pipelineVersion": "pg-2+57be397c"
   },
   {
+   "asset": "ar_quran",
+   "slug": "ar-quran",
+   "label": "Korán",
+   "sourceLanguage": "ar",
+   "nodes": 115,
+   "pipelineVersion": "pg-2+73c4a5d3"
+  },
+  {
    "asset": "grc_tlg0059_tlg003",
    "slug": "grc-tlg0059-tlg003",
    "label": "Kritón — Platón",
@@ -1962,6 +2002,14 @@
    "pipelineVersion": "pg-2+901d8302"
   },
   {
+   "asset": "zh_liji",
+   "slug": "zh-liji",
+   "label": "Li-ťi (Zápisky o obřadech)",
+   "sourceLanguage": "lzh",
+   "nodes": 354,
+   "pipelineVersion": "pg-2+3231b636"
+  },
+  {
    "asset": "lat_stoa0058_stoa023",
    "slug": "lat-stoa0058-stoa023",
    "label": "Liber De Persona et Duabus Naturis Contra Eutychen Et Nestorium",
@@ -1992,6 +2040,14 @@
    "sourceLanguage": "grc",
    "nodes": 6,
    "pipelineVersion": "pg-2+cf7c78ce"
+  },
+  {
+   "asset": "zh_liezi",
+   "slug": "zh-liezi",
+   "label": "Lie-c'",
+   "sourceLanguage": "lzh",
+   "nodes": 100,
+   "pipelineVersion": "pg-2+9fa13403"
   },
   {
    "asset": "grc_tlg0031_tlg006",
@@ -2288,6 +2344,14 @@
    "sourceLanguage": "non",
    "nodes": 60,
    "pipelineVersion": "pg-2+b162754c"
+  },
+  {
+   "asset": "zh_mozi",
+   "slug": "zh-mozi",
+   "label": "Mo-c'",
+   "sourceLanguage": "lzh",
+   "nodes": 267,
+   "pipelineVersion": "pg-2+9aa1cedb"
   },
   {
    "asset": "lat_stoa0045_stoa019",
@@ -3082,6 +3146,14 @@
    "pipelineVersion": "pg-2+21c1d3aa"
   },
   {
+   "asset": "zh_sunzi",
+   "slug": "zh-sunzi",
+   "label": "Sun-c' (Umění války)",
+   "sourceLanguage": "lzh",
+   "nodes": 28,
+   "pipelineVersion": "pg-2+e7976852"
+  },
+  {
    "asset": "grc_tlg0059_tlg011",
    "slug": "grc-tlg0059-tlg011",
    "label": "Symposion — Platón",
@@ -3096,6 +3168,14 @@
    "sourceLanguage": "grc",
    "nodes": 67,
    "pipelineVersion": "pg-2+4bbe1158"
+  },
+  {
+   "asset": "zh_xunzi",
+   "slug": "zh-xunzi",
+   "label": "Sün-c'",
+   "sourceLanguage": "lzh",
+   "nodes": 255,
+   "pipelineVersion": "pg-2+11f734e3"
   },
   {
    "asset": "lat_phi2331_phi027",
@@ -3514,12 +3594,12 @@
    "pipelineVersion": "pg-2+a411dbd2"
   },
   {
-   "asset": "zh_zhuangzi",
-   "slug": "zh-zhuangzi",
-   "label": "Čuang-c' (Zhuangzi, překlad H. A. Giles)",
+   "asset": "zh_zhuangzi_lzh",
+   "slug": "zh-zhuangzi-lzh",
+   "label": "Čuang-c' (originál)",
    "sourceLanguage": "lzh",
-   "nodes": 35,
-   "pipelineVersion": "pg-2+099fdb12"
+   "nodes": 228,
+   "pipelineVersion": "pg-2+6db07862"
   },
   {
    "asset": "lat_phi0474_phi013",
@@ -3528,6 +3608,22 @@
    "sourceLanguage": "lat",
    "nodes": 82,
    "pipelineVersion": "pg-2+84b03790"
+  },
+  {
+   "asset": "zh_shijing",
+   "slug": "zh-shijing",
+   "label": "Š'-ťing (Kniha písní)",
+   "sourceLanguage": "lzh",
+   "nodes": 159,
+   "pipelineVersion": "pg-2+7f07eba5"
+  },
+  {
+   "asset": "zh_shangshu",
+   "slug": "zh-shangshu",
+   "label": "Šu-ťing (Kniha dokumentů)",
+   "sourceLanguage": "lzh",
+   "nodes": 121,
+   "pipelineVersion": "pg-2+050c15a4"
   },
   {
    "asset": "lat_phi1351_phi001",

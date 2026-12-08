@@ -78,6 +78,8 @@ flutter:
   assets:
     # whole directory: bundles are added by rag/kindlify_sync.py (WorldLibraryProject)
     - assets/bundles/
+    # woodcut covers, 400x600 WebP, written by kindlify_sync.py --covers
+    - assets/covers/
 
 flutter_launcher_icons:
   android: "ic_launcher"

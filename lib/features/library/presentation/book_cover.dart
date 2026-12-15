@@ -29,7 +29,7 @@ class BookCover extends StatelessWidget {
     final color = languageColor(language);
     final theme = Theme.of(context);
     final subtitle = [
-      if (author != null) author!,
+      ?author,
       if (language.isNotEmpty) languageName(language),
     ].join(' · ');
 

@@ -99,4 +99,24 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Jezik povzetkov';
+
+  @override
+  String get librarySearchHint => 'Poišči delo ali avtorja';
+
+  @override
+  String get libraryAll => 'Vse';
+
+  @override
+  String get libraryMyBooks => 'Moje knjige';
+
+  @override
+  String get libraryMoreWorks => 'Več del';
+
+  @override
+  String get libraryNoResults => 'Ni zadetkov';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Nalaganje: $title…';
+  }
 }

@@ -100,4 +100,24 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'சுருக்கங்களின் மொழி';
+
+  @override
+  String get librarySearchHint => 'படைப்பு அல்லது ஆசிரியரைத் தேடுங்கள்';
+
+  @override
+  String get libraryAll => 'அனைத்தும்';
+
+  @override
+  String get libraryMyBooks => 'என் புத்தகங்கள்';
+
+  @override
+  String get libraryMoreWorks => 'மேலும் படைப்புகள்';
+
+  @override
+  String get libraryNoResults => 'எதுவும் கிடைக்கவில்லை';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return '$title ஏற்றப்படுகிறது…';
+  }
 }

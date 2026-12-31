@@ -27,5 +27,11 @@
   "originalTextMissing": "Zu dieser Stelle gibt es keinen Originaltext — wähle ein Kapitel",
   "cloudNoTerms": "Keine Begriffe",
   "settingsServerSection": "Server",
-  "settingsSummaryLanguage": "Sprache der Zusammenfassungen"
+  "settingsSummaryLanguage": "Sprache der Zusammenfassungen",
+  "librarySearchHint": "Werk oder Autor suchen",
+  "libraryAll": "Alle",
+  "libraryMyBooks": "Meine Bücher",
+  "libraryMoreWorks": "Weitere Werke",
+  "libraryNoResults": "Nichts gefunden",
+  "libraryLoadingBook": "{title} wird geladen…"
 }

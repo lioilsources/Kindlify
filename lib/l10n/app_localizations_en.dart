@@ -99,4 +99,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Summary language';
+
+  @override
+  String get librarySearchHint => 'Search for a work or author';
+
+  @override
+  String get libraryAll => 'All';
+
+  @override
+  String get libraryMyBooks => 'My books';
+
+  @override
+  String get libraryMoreWorks => 'More works';
+
+  @override
+  String get libraryNoResults => 'Nothing found';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Loading $title…';
+  }
 }

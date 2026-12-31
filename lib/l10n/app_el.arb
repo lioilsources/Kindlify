@@ -27,5 +27,11 @@
   "originalTextMissing": "Δεν υπάρχει πρωτότυπο κείμενο για αυτό το απόσπασμα — επιλέξτε κεφάλαιο",
   "cloudNoTerms": "Δεν υπάρχουν όροι",
   "settingsServerSection": "Διακομιστής",
-  "settingsSummaryLanguage": "Γλώσσα περιλήψεων"
+  "settingsSummaryLanguage": "Γλώσσα περιλήψεων",
+  "librarySearchHint": "Αναζήτηση έργου ή συγγραφέα",
+  "libraryAll": "Όλα",
+  "libraryMyBooks": "Τα βιβλία μου",
+  "libraryMoreWorks": "Περισσότερα έργα",
+  "libraryNoResults": "Δεν βρέθηκε τίποτα",
+  "libraryLoadingBook": "Φόρτωση: {title}…"
 }

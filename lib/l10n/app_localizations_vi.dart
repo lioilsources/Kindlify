@@ -99,4 +99,24 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Ngôn ngữ của bản tóm tắt';
+
+  @override
+  String get librarySearchHint => 'Tìm tác phẩm hoặc tác giả';
+
+  @override
+  String get libraryAll => 'Tất cả';
+
+  @override
+  String get libraryMyBooks => 'Sách của tôi';
+
+  @override
+  String get libraryMoreWorks => 'Thêm tác phẩm';
+
+  @override
+  String get libraryNoResults => 'Không tìm thấy gì';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Đang tải $title…';
+  }
 }

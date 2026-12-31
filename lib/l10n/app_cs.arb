@@ -34,5 +34,34 @@
   "originalTextMissing": "Text originálu u tohoto místa není — vyberte kapitolu",
   "cloudNoTerms": "Žádné termíny",
   "settingsServerSection": "Server",
-  "settingsSummaryLanguage": "Jazyk souhrnů"
+  "settingsSummaryLanguage": "Jazyk souhrnů",
+  "librarySearchHint": "Hledat dílo nebo autora",
+  "libraryAll": "Vše",
+  "libraryMyBooks": "Moje knihy",
+  "libraryMoreWorks": "Další díla",
+  "libraryNoResults": "Nic nenalezeno",
+  "libraryLoadingBook": "Načítám {title}…",
+  "@librarySearchHint": {
+    "description": "Library search field hint."
+  },
+  "@libraryAll": {
+    "description": "Language filter chip that shows all works."
+  },
+  "@libraryMyBooks": {
+    "description": "Library section header: books already downloaded."
+  },
+  "@libraryMoreWorks": {
+    "description": "Library section header: works not yet downloaded."
+  },
+  "@libraryNoResults": {
+    "description": "Shown when the library search matches nothing."
+  },
+  "@libraryLoadingBook": {
+    "description": "Snackbar while a bundled book loads; {title} is the book title (content, not translated).",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  }
 }

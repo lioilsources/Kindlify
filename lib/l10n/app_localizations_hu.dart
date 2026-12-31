@@ -100,4 +100,24 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Az összefoglalók nyelve';
+
+  @override
+  String get librarySearchHint => 'Keress művet vagy szerzőt';
+
+  @override
+  String get libraryAll => 'Mind';
+
+  @override
+  String get libraryMyBooks => 'Saját könyveim';
+
+  @override
+  String get libraryMoreWorks => 'További művek';
+
+  @override
+  String get libraryNoResults => 'Nincs találat';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return '$title betöltése…';
+  }
 }

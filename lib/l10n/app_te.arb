@@ -27,5 +27,11 @@
   "originalTextMissing": "ఈ భాగానికి మూల పాఠం లేదు — ఒక అధ్యాయాన్ని ఎంచుకోండి",
   "cloudNoTerms": "పదాలు లేవు",
   "settingsServerSection": "సర్వర్",
-  "settingsSummaryLanguage": "సారాంశాల భాష"
+  "settingsSummaryLanguage": "సారాంశాల భాష",
+  "librarySearchHint": "రచన లేదా రచయితను వెతకండి",
+  "libraryAll": "అన్నీ",
+  "libraryMyBooks": "నా పుస్తకాలు",
+  "libraryMoreWorks": "మరిన్ని రచనలు",
+  "libraryNoResults": "ఏమీ కనుగొనబడలేదు",
+  "libraryLoadingBook": "{title} లోడ్ అవుతోంది…"
 }

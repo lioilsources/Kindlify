@@ -27,5 +27,11 @@
   "originalTextMissing": "Tälle kohdalle ei ole alkutekstiä — valitse luku",
   "cloudNoTerms": "Ei termejä",
   "settingsServerSection": "Palvelin",
-  "settingsSummaryLanguage": "Tiivistelmien kieli"
+  "settingsSummaryLanguage": "Tiivistelmien kieli",
+  "librarySearchHint": "Hae teosta tai kirjoittajaa",
+  "libraryAll": "Kaikki",
+  "libraryMyBooks": "Omat kirjani",
+  "libraryMoreWorks": "Lisää teoksia",
+  "libraryNoResults": "Ei tuloksia",
+  "libraryLoadingBook": "Ladataan: {title}…"
 }

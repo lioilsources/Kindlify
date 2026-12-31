@@ -27,5 +27,11 @@
   "originalTextMissing": "இந்தப் பகுதிக்கு மூல உரை இல்லை — ஓர் அத்தியாயத்தைத் தேர்ந்தெடுக்கவும்",
   "cloudNoTerms": "சொற்கள் இல்லை",
   "settingsServerSection": "சர்வர்",
-  "settingsSummaryLanguage": "சுருக்கங்களின் மொழி"
+  "settingsSummaryLanguage": "சுருக்கங்களின் மொழி",
+  "librarySearchHint": "படைப்பு அல்லது ஆசிரியரைத் தேடுங்கள்",
+  "libraryAll": "அனைத்தும்",
+  "libraryMyBooks": "என் புத்தகங்கள்",
+  "libraryMoreWorks": "மேலும் படைப்புகள்",
+  "libraryNoResults": "எதுவும் கிடைக்கவில்லை",
+  "libraryLoadingBook": "{title} ஏற்றப்படுகிறது…"
 }

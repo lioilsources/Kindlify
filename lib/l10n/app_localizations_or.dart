@@ -99,4 +99,24 @@ class AppLocalizationsOr extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'ସାରାଂଶର ଭାଷା';
+
+  @override
+  String get librarySearchHint => 'କୃତି କିମ୍ବା ଲେଖକ ଖୋଜନ୍ତୁ';
+
+  @override
+  String get libraryAll => 'ସବୁ';
+
+  @override
+  String get libraryMyBooks => 'ମୋ ବହିଗୁଡ଼ିକ';
+
+  @override
+  String get libraryMoreWorks => 'ଅଧିକ କୃତି';
+
+  @override
+  String get libraryNoResults => 'କିଛି ମିଳିଲା ନାହିଁ';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return '$title ଲୋଡ୍ ହେଉଛି…';
+  }
 }

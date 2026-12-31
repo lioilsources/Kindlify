@@ -99,4 +99,24 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'സംഗ്രഹങ്ങളുടെ ഭാഷ';
+
+  @override
+  String get librarySearchHint => 'കൃതിയോ എഴുത്തുകാരനെയോ തിരയൂ';
+
+  @override
+  String get libraryAll => 'എല്ലാം';
+
+  @override
+  String get libraryMyBooks => 'എന്റെ പുസ്തകങ്ങൾ';
+
+  @override
+  String get libraryMoreWorks => 'കൂടുതൽ കൃതികൾ';
+
+  @override
+  String get libraryNoResults => 'ഒന്നും കണ്ടെത്തിയില്ല';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return '$title ലോഡ് ചെയ്യുന്നു…';
+  }
 }

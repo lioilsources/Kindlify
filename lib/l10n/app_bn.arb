@@ -27,5 +27,11 @@
   "originalTextMissing": "এই অংশের মূল পাঠ নেই — একটি অধ্যায় বেছে নিন",
   "cloudNoTerms": "কোনো শব্দ নেই",
   "settingsServerSection": "সার্ভার",
-  "settingsSummaryLanguage": "সারাংশের ভাষা"
+  "settingsSummaryLanguage": "সারাংশের ভাষা",
+  "librarySearchHint": "কোনো রচনা বা লেখক খুঁজুন",
+  "libraryAll": "সব",
+  "libraryMyBooks": "আমার বই",
+  "libraryMoreWorks": "আরও রচনা",
+  "libraryNoResults": "কিছু পাওয়া যায়নি",
+  "libraryLoadingBook": "{title} লোড হচ্ছে…"
 }

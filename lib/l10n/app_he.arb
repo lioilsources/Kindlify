@@ -27,5 +27,11 @@
   "originalTextMissing": "אין טקסט מקור לקטע הזה — בחרו פרק",
   "cloudNoTerms": "אין מונחים",
   "settingsServerSection": "שרת",
-  "settingsSummaryLanguage": "שפת הסיכומים"
+  "settingsSummaryLanguage": "שפת הסיכומים",
+  "librarySearchHint": "חפשו יצירה או מחבר",
+  "libraryAll": "הכול",
+  "libraryMyBooks": "הספרים שלי",
+  "libraryMoreWorks": "יצירות נוספות",
+  "libraryNoResults": "לא נמצא דבר",
+  "libraryLoadingBook": "טוען את {title}…"
 }

@@ -97,4 +97,24 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'שפת הסיכומים';
+
+  @override
+  String get librarySearchHint => 'חפשו יצירה או מחבר';
+
+  @override
+  String get libraryAll => 'הכול';
+
+  @override
+  String get libraryMyBooks => 'הספרים שלי';
+
+  @override
+  String get libraryMoreWorks => 'יצירות נוספות';
+
+  @override
+  String get libraryNoResults => 'לא נמצא דבר';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'טוען את $title…';
+  }
 }

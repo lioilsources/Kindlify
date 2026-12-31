@@ -99,4 +99,24 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'सारांशांची भाषा';
+
+  @override
+  String get librarySearchHint => 'कलाकृती किंवा लेखक शोधा';
+
+  @override
+  String get libraryAll => 'सर्व';
+
+  @override
+  String get libraryMyBooks => 'माझी पुस्तके';
+
+  @override
+  String get libraryMoreWorks => 'आणखी कलाकृती';
+
+  @override
+  String get libraryNoResults => 'काहीही सापडले नाही';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return '$title लोड होत आहे…';
+  }
 }

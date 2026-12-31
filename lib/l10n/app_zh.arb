@@ -27,5 +27,11 @@
   "originalTextMissing": "此处没有原文 — 请选择一个章节",
   "cloudNoTerms": "没有术语",
   "settingsServerSection": "服务器",
-  "settingsSummaryLanguage": "摘要语言"
+  "settingsSummaryLanguage": "摘要语言",
+  "librarySearchHint": "搜索作品或作者",
+  "libraryAll": "全部",
+  "libraryMyBooks": "我的书",
+  "libraryMoreWorks": "更多作品",
+  "libraryNoResults": "未找到任何内容",
+  "libraryLoadingBook": "正在加载{title}…"
 }

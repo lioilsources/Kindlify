@@ -1,7 +1,7 @@
 name: kindlify
 description: Non-linear navigator for ancient texts from WorldLibraryProject.
 publish_to: 'none'
-version: 1.3.0
+version: 1.5.0
 
 environment:
   sdk: ^3.11.4
@@ -78,6 +78,8 @@ flutter:
   assets:
     # whole directory: bundles are added by rag/kindlify_sync.py (WorldLibraryProject)
     - assets/bundles/
+    # woodcut covers, 400x600 WebP, written by kindlify_sync.py --covers
+    - assets/covers/
 
 flutter_launcher_icons:
   android: "ic_launcher"

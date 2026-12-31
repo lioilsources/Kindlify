@@ -99,4 +99,24 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Resuméernes sprog';
+
+  @override
+  String get librarySearchHint => 'Søg efter værk eller forfatter';
+
+  @override
+  String get libraryAll => 'Alle';
+
+  @override
+  String get libraryMyBooks => 'Mine bøger';
+
+  @override
+  String get libraryMoreWorks => 'Flere værker';
+
+  @override
+  String get libraryNoResults => 'Intet fundet';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Indlæser $title…';
+  }
 }

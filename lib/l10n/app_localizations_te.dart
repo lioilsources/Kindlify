@@ -99,4 +99,24 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'సారాంశాల భాష';
+
+  @override
+  String get librarySearchHint => 'రచన లేదా రచయితను వెతకండి';
+
+  @override
+  String get libraryAll => 'అన్నీ';
+
+  @override
+  String get libraryMyBooks => 'నా పుస్తకాలు';
+
+  @override
+  String get libraryMoreWorks => 'మరిన్ని రచనలు';
+
+  @override
+  String get libraryNoResults => 'ఏమీ కనుగొనబడలేదు';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return '$title లోడ్ అవుతోంది…';
+  }
 }

@@ -27,5 +27,11 @@
   "originalTextMissing": "ਇਸ ਹਿੱਸੇ ਦਾ ਮੂਲ ਪਾਠ ਨਹੀਂ ਹੈ — ਕੋਈ ਅਧਿਆਇ ਚੁਣੋ",
   "cloudNoTerms": "ਕੋਈ ਸ਼ਬਦ ਨਹੀਂ",
   "settingsServerSection": "ਸਰਵਰ",
-  "settingsSummaryLanguage": "ਸਾਰ ਦੀ ਭਾਸ਼ਾ"
+  "settingsSummaryLanguage": "ਸਾਰ ਦੀ ਭਾਸ਼ਾ",
+  "librarySearchHint": "ਰਚਨਾ ਜਾਂ ਲੇਖਕ ਲੱਭੋ",
+  "libraryAll": "ਸਭ",
+  "libraryMyBooks": "ਮੇਰੀਆਂ ਕਿਤਾਬਾਂ",
+  "libraryMoreWorks": "ਹੋਰ ਰਚਨਾਵਾਂ",
+  "libraryNoResults": "ਕੁਝ ਨਹੀਂ ਮਿਲਿਆ",
+  "libraryLoadingBook": "{title} ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…"
 }

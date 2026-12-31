@@ -99,4 +99,24 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Språk for sammendrag';
+
+  @override
+  String get librarySearchHint => 'Søk etter verk eller forfatter';
+
+  @override
+  String get libraryAll => 'Alle';
+
+  @override
+  String get libraryMyBooks => 'Mine bøker';
+
+  @override
+  String get libraryMoreWorks => 'Flere verk';
+
+  @override
+  String get libraryNoResults => 'Ingen treff';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Laster $title…';
+  }
 }

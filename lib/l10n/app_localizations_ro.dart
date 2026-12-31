@@ -100,4 +100,24 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Limba rezumatelor';
+
+  @override
+  String get librarySearchHint => 'Caută o operă sau un autor';
+
+  @override
+  String get libraryAll => 'Toate';
+
+  @override
+  String get libraryMyBooks => 'Cărțile mele';
+
+  @override
+  String get libraryMoreWorks => 'Mai multe opere';
+
+  @override
+  String get libraryNoResults => 'Nu s-a găsit nimic';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Se încarcă $title…';
+  }
 }

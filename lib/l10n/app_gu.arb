@@ -27,5 +27,11 @@
   "originalTextMissing": "આ ભાગ માટે મૂળ લખાણ નથી — પ્રકરણ પસંદ કરો",
   "cloudNoTerms": "કોઈ શબ્દો નથી",
   "settingsServerSection": "સર્વર",
-  "settingsSummaryLanguage": "સારાંશની ભાષા"
+  "settingsSummaryLanguage": "સારાંશની ભાષા",
+  "librarySearchHint": "કૃતિ અથવા લેખક શોધો",
+  "libraryAll": "બધું",
+  "libraryMyBooks": "મારાં પુસ્તકો",
+  "libraryMoreWorks": "વધુ કૃતિઓ",
+  "libraryNoResults": "કંઈ મળ્યું નથી",
+  "libraryLoadingBook": "{title} લોડ થઈ રહ્યું છે…"
 }

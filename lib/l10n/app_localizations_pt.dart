@@ -100,6 +100,26 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Idioma dos resumos';
+
+  @override
+  String get librarySearchHint => 'Procure uma obra ou autor';
+
+  @override
+  String get libraryAll => 'Tudo';
+
+  @override
+  String get libraryMyBooks => 'Meus livros';
+
+  @override
+  String get libraryMoreWorks => 'Mais obras';
+
+  @override
+  String get libraryNoResults => 'Nada encontrado';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Carregando $title…';
+  }
 }
 
 /// The translations for Portuguese, as used in Portugal (`pt_PT`).
@@ -198,4 +218,24 @@ class AppLocalizationsPtPt extends AppLocalizationsPt {
 
   @override
   String get settingsSummaryLanguage => 'Idioma dos resumos';
+
+  @override
+  String get librarySearchHint => 'Procura uma obra ou autor';
+
+  @override
+  String get libraryAll => 'Tudo';
+
+  @override
+  String get libraryMyBooks => 'Os meus livros';
+
+  @override
+  String get libraryMoreWorks => 'Mais obras';
+
+  @override
+  String get libraryNoResults => 'Nada encontrado';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'A carregar $title…';
+  }
 }

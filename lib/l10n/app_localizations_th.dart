@@ -98,4 +98,24 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'ภาษาของบทสรุป';
+
+  @override
+  String get librarySearchHint => 'ค้นหาผลงานหรือผู้เขียน';
+
+  @override
+  String get libraryAll => 'ทั้งหมด';
+
+  @override
+  String get libraryMyBooks => 'หนังสือของฉัน';
+
+  @override
+  String get libraryMoreWorks => 'ผลงานเพิ่มเติม';
+
+  @override
+  String get libraryNoResults => 'ไม่พบสิ่งที่ค้นหา';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'กำลังโหลด $title…';
+  }
 }

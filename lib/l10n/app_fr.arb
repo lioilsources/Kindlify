@@ -27,5 +27,11 @@
   "originalTextMissing": "Pas de texte original pour ce passage — choisissez un chapitre",
   "cloudNoTerms": "Aucun terme",
   "settingsServerSection": "Serveur",
-  "settingsSummaryLanguage": "Langue des résumés"
+  "settingsSummaryLanguage": "Langue des résumés",
+  "librarySearchHint": "Rechercher une œuvre ou un auteur",
+  "libraryAll": "Tout",
+  "libraryMyBooks": "Mes livres",
+  "libraryMoreWorks": "Autres œuvres",
+  "libraryNoResults": "Aucun résultat",
+  "libraryLoadingBook": "Chargement de {title}…"
 }

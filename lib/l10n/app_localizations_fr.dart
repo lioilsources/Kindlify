@@ -100,4 +100,24 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Langue des résumés';
+
+  @override
+  String get librarySearchHint => 'Rechercher une œuvre ou un auteur';
+
+  @override
+  String get libraryAll => 'Tout';
+
+  @override
+  String get libraryMyBooks => 'Mes livres';
+
+  @override
+  String get libraryMoreWorks => 'Autres œuvres';
+
+  @override
+  String get libraryNoResults => 'Aucun résultat';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Chargement de $title…';
+  }
 }

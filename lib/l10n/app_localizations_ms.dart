@@ -100,4 +100,24 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Bahasa ringkasan';
+
+  @override
+  String get librarySearchHint => 'Cari karya atau pengarang';
+
+  @override
+  String get libraryAll => 'Semua';
+
+  @override
+  String get libraryMyBooks => 'Buku saya';
+
+  @override
+  String get libraryMoreWorks => 'Lebih banyak karya';
+
+  @override
+  String get libraryNoResults => 'Tiada hasil ditemui';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Memuatkan $title…';
+  }
 }

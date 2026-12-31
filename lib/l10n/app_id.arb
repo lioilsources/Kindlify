@@ -27,5 +27,11 @@
   "originalTextMissing": "Tidak ada teks asli untuk bagian ini — pilih bab",
   "cloudNoTerms": "Tidak ada istilah",
   "settingsServerSection": "Server",
-  "settingsSummaryLanguage": "Bahasa ringkasan"
+  "settingsSummaryLanguage": "Bahasa ringkasan",
+  "librarySearchHint": "Cari karya atau penulis",
+  "libraryAll": "Semua",
+  "libraryMyBooks": "Buku saya",
+  "libraryMoreWorks": "Karya lainnya",
+  "libraryNoResults": "Tidak ada hasil",
+  "libraryLoadingBook": "Memuat {title}…"
 }

@@ -99,4 +99,24 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Tiivistelmien kieli';
+
+  @override
+  String get librarySearchHint => 'Hae teosta tai kirjoittajaa';
+
+  @override
+  String get libraryAll => 'Kaikki';
+
+  @override
+  String get libraryMyBooks => 'Omat kirjani';
+
+  @override
+  String get libraryMoreWorks => 'Lisää teoksia';
+
+  @override
+  String get libraryNoResults => 'Ei tuloksia';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Ladataan: $title…';
+  }
 }

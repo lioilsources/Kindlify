@@ -27,5 +27,11 @@
   "originalTextMissing": "اس حصے کا اصل متن نہیں ہے — کوئی باب منتخب کریں",
   "cloudNoTerms": "کوئی اصطلاح نہیں",
   "settingsServerSection": "سرور",
-  "settingsSummaryLanguage": "خلاصوں کی زبان"
+  "settingsSummaryLanguage": "خلاصوں کی زبان",
+  "librarySearchHint": "کوئی تصنیف یا مصنف تلاش کریں",
+  "libraryAll": "سب",
+  "libraryMyBooks": "میری کتابیں",
+  "libraryMoreWorks": "مزید تصانیف",
+  "libraryNoResults": "کچھ نہیں ملا",
+  "libraryLoadingBook": "{title} لوڈ ہو رہی ہے…"
 }

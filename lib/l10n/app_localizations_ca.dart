@@ -100,4 +100,24 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Idioma dels resums';
+
+  @override
+  String get librarySearchHint => 'Cerca una obra o un autor';
+
+  @override
+  String get libraryAll => 'Tot';
+
+  @override
+  String get libraryMyBooks => 'Els meus llibres';
+
+  @override
+  String get libraryMoreWorks => 'Més obres';
+
+  @override
+  String get libraryNoResults => 'No s’ha trobat res';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'S’està carregant $title…';
+  }
 }

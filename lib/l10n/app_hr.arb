@@ -27,5 +27,11 @@
   "originalTextMissing": "Za ovo mjesto nema izvornog teksta — odaberite poglavlje",
   "cloudNoTerms": "Nema pojmova",
   "settingsServerSection": "Poslužitelj",
-  "settingsSummaryLanguage": "Jezik sažetaka"
+  "settingsSummaryLanguage": "Jezik sažetaka",
+  "librarySearchHint": "Traži djelo ili autora",
+  "libraryAll": "Sve",
+  "libraryMyBooks": "Moje knjige",
+  "libraryMoreWorks": "Više djela",
+  "libraryNoResults": "Ništa nije pronađeno",
+  "libraryLoadingBook": "Učitavanje: {title}…"
 }

@@ -98,4 +98,24 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'સારાંશની ભાષા';
+
+  @override
+  String get librarySearchHint => 'કૃતિ અથવા લેખક શોધો';
+
+  @override
+  String get libraryAll => 'બધું';
+
+  @override
+  String get libraryMyBooks => 'મારાં પુસ્તકો';
+
+  @override
+  String get libraryMoreWorks => 'વધુ કૃતિઓ';
+
+  @override
+  String get libraryNoResults => 'કંઈ મળ્યું નથી';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return '$title લોડ થઈ રહ્યું છે…';
+  }
 }

@@ -100,4 +100,24 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Γλώσσα περιλήψεων';
+
+  @override
+  String get librarySearchHint => 'Αναζήτηση έργου ή συγγραφέα';
+
+  @override
+  String get libraryAll => 'Όλα';
+
+  @override
+  String get libraryMyBooks => 'Τα βιβλία μου';
+
+  @override
+  String get libraryMoreWorks => 'Περισσότερα έργα';
+
+  @override
+  String get libraryNoResults => 'Δεν βρέθηκε τίποτα';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Φόρτωση: $title…';
+  }
 }

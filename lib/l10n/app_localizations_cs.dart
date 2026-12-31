@@ -99,4 +99,24 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Jazyk souhrnů';
+
+  @override
+  String get librarySearchHint => 'Hledat dílo nebo autora';
+
+  @override
+  String get libraryAll => 'Vše';
+
+  @override
+  String get libraryMyBooks => 'Moje knihy';
+
+  @override
+  String get libraryMoreWorks => 'Další díla';
+
+  @override
+  String get libraryNoResults => 'Nic nenalezeno';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Načítám $title…';
+  }
 }

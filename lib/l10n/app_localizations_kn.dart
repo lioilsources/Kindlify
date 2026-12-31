@@ -100,4 +100,24 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'ಸಾರಾಂಶಗಳ ಭಾಷೆ';
+
+  @override
+  String get librarySearchHint => 'ಕೃತಿ ಅಥವಾ ಲೇಖಕರನ್ನು ಹುಡುಕಿ';
+
+  @override
+  String get libraryAll => 'ಎಲ್ಲಾ';
+
+  @override
+  String get libraryMyBooks => 'ನನ್ನ ಪುಸ್ತಕಗಳು';
+
+  @override
+  String get libraryMoreWorks => 'ಇನ್ನಷ್ಟು ಕೃತಿಗಳು';
+
+  @override
+  String get libraryNoResults => 'ಏನೂ ಸಿಗಲಿಲ್ಲ';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return '$title ಲೋಡ್ ಆಗುತ್ತಿದೆ…';
+  }
 }

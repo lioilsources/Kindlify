@@ -99,4 +99,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Язык резюме';
+
+  @override
+  String get librarySearchHint => 'Поиск произведения или автора';
+
+  @override
+  String get libraryAll => 'Все';
+
+  @override
+  String get libraryMyBooks => 'Мои книги';
+
+  @override
+  String get libraryMoreWorks => 'Другие произведения';
+
+  @override
+  String get libraryNoResults => 'Ничего не найдено';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Загрузка: $title…';
+  }
 }

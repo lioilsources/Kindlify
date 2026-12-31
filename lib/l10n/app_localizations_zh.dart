@@ -97,6 +97,26 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => '摘要语言';
+
+  @override
+  String get librarySearchHint => '搜索作品或作者';
+
+  @override
+  String get libraryAll => '全部';
+
+  @override
+  String get libraryMyBooks => '我的书';
+
+  @override
+  String get libraryMoreWorks => '更多作品';
+
+  @override
+  String get libraryNoResults => '未找到任何内容';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return '正在加载$title…';
+  }
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -192,4 +212,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get settingsSummaryLanguage => '摘要語言';
+
+  @override
+  String get librarySearchHint => '搜尋作品或作者';
+
+  @override
+  String get libraryAll => '全部';
+
+  @override
+  String get libraryMyBooks => '我的書';
+
+  @override
+  String get libraryMoreWorks => '更多作品';
+
+  @override
+  String get libraryNoResults => '找不到任何內容';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return '正在載入$title…';
+  }
 }

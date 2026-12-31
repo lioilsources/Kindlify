@@ -27,5 +27,11 @@
   "originalTextMissing": "Для этого места нет оригинального текста — выберите главу",
   "cloudNoTerms": "Нет терминов",
   "settingsServerSection": "Сервер",
-  "settingsSummaryLanguage": "Язык резюме"
+  "settingsSummaryLanguage": "Язык резюме",
+  "librarySearchHint": "Поиск произведения или автора",
+  "libraryAll": "Все",
+  "libraryMyBooks": "Мои книги",
+  "libraryMoreWorks": "Другие произведения",
+  "libraryNoResults": "Ничего не найдено",
+  "libraryLoadingBook": "Загрузка: {title}…"
 }

@@ -27,5 +27,11 @@
   "originalTextMissing": "Đoạn này không có văn bản gốc — hãy chọn một chương",
   "cloudNoTerms": "Không có thuật ngữ",
   "settingsServerSection": "Máy chủ",
-  "settingsSummaryLanguage": "Ngôn ngữ của bản tóm tắt"
+  "settingsSummaryLanguage": "Ngôn ngữ của bản tóm tắt",
+  "librarySearchHint": "Tìm tác phẩm hoặc tác giả",
+  "libraryAll": "Tất cả",
+  "libraryMyBooks": "Sách của tôi",
+  "libraryMoreWorks": "Thêm tác phẩm",
+  "libraryNoResults": "Không tìm thấy gì",
+  "libraryLoadingBook": "Đang tải {title}…"
 }

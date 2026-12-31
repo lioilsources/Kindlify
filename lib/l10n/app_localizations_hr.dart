@@ -99,4 +99,24 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Jezik sažetaka';
+
+  @override
+  String get librarySearchHint => 'Traži djelo ili autora';
+
+  @override
+  String get libraryAll => 'Sve';
+
+  @override
+  String get libraryMyBooks => 'Moje knjige';
+
+  @override
+  String get libraryMoreWorks => 'Više djela';
+
+  @override
+  String get libraryNoResults => 'Ništa nije pronađeno';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Učitavanje: $title…';
+  }
 }

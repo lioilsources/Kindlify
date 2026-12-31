@@ -27,5 +27,11 @@
   "originalTextMissing": "Tiada teks asal untuk petikan ini — pilih bab",
   "cloudNoTerms": "Tiada istilah",
   "settingsServerSection": "Pelayan",
-  "settingsSummaryLanguage": "Bahasa ringkasan"
+  "settingsSummaryLanguage": "Bahasa ringkasan",
+  "librarySearchHint": "Cari karya atau pengarang",
+  "libraryAll": "Semua",
+  "libraryMyBooks": "Buku saya",
+  "libraryMoreWorks": "Lebih banyak karya",
+  "libraryNoResults": "Tiada hasil ditemui",
+  "libraryLoadingBook": "Memuatkan {title}…"
 }

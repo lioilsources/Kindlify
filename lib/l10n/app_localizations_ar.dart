@@ -98,4 +98,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'لغة الملخصات';
+
+  @override
+  String get librarySearchHint => 'ابحث عن عمل أو مؤلف';
+
+  @override
+  String get libraryAll => 'الكل';
+
+  @override
+  String get libraryMyBooks => 'كتبي';
+
+  @override
+  String get libraryMoreWorks => 'المزيد من الأعمال';
+
+  @override
+  String get libraryNoResults => 'لم يُعثر على شيء';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'جارٍ تحميل $title…';
+  }
 }

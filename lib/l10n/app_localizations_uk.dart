@@ -99,4 +99,24 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Мова підсумків';
+
+  @override
+  String get librarySearchHint => 'Пошук твору або автора';
+
+  @override
+  String get libraryAll => 'Усі';
+
+  @override
+  String get libraryMyBooks => 'Мої книги';
+
+  @override
+  String get libraryMoreWorks => 'Інші твори';
+
+  @override
+  String get libraryNoResults => 'Нічого не знайдено';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Завантаження: $title…';
+  }
 }

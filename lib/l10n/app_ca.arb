@@ -27,5 +27,11 @@
   "originalTextMissing": "No hi ha text original per a aquest passatge — tria un capítol",
   "cloudNoTerms": "Cap terme",
   "settingsServerSection": "Servidor",
-  "settingsSummaryLanguage": "Idioma dels resums"
+  "settingsSummaryLanguage": "Idioma dels resums",
+  "librarySearchHint": "Cerca una obra o un autor",
+  "libraryAll": "Tot",
+  "libraryMyBooks": "Els meus llibres",
+  "libraryMoreWorks": "Més obres",
+  "libraryNoResults": "No s’ha trobat res",
+  "libraryLoadingBook": "S’està carregant {title}…"
 }

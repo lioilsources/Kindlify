@@ -27,5 +27,11 @@
   "originalTextMissing": "Ingen originaltekst for dette avsnittet — velg et kapittel",
   "cloudNoTerms": "Ingen termer",
   "settingsServerSection": "Server",
-  "settingsSummaryLanguage": "Språk for sammendrag"
+  "settingsSummaryLanguage": "Språk for sammendrag",
+  "librarySearchHint": "Søk etter verk eller forfatter",
+  "libraryAll": "Alle",
+  "libraryMyBooks": "Mine bøker",
+  "libraryMoreWorks": "Flere verk",
+  "libraryNoResults": "Ingen treff",
+  "libraryLoadingBook": "Laster {title}…"
 }

@@ -100,4 +100,24 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Özetlerin dili';
+
+  @override
+  String get librarySearchHint => 'Eser veya yazar ara';
+
+  @override
+  String get libraryAll => 'Tümü';
+
+  @override
+  String get libraryMyBooks => 'Kitaplarım';
+
+  @override
+  String get libraryMoreWorks => 'Diğer eserler';
+
+  @override
+  String get libraryNoResults => 'Hiçbir şey bulunamadı';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return '$title yükleniyor…';
+  }
 }

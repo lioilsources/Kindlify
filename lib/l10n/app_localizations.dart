@@ -119,8 +119,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -128,9 +127,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -349,6 +346,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Summary language'**
   String get settingsSummaryLanguage;
+
+  /// Library search field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for a work or author'**
+  String get librarySearchHint;
+
+  /// Language filter chip that shows all works.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get libraryAll;
+
+  /// Library section header: books already downloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'My books'**
+  String get libraryMyBooks;
+
+  /// Library section header: works not yet downloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'More works'**
+  String get libraryMoreWorks;
+
+  /// Shown when the library search matches nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing found'**
+  String get libraryNoResults;
+
+  /// Snackbar while a bundled book loads; {title} is the book title (content, not translated).
+  ///
+  /// In en, this message translates to:
+  /// **'Loading {title}…'**
+  String libraryLoadingBook(String title);
 }
 
 class _AppLocalizationsDelegate

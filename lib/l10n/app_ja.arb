@@ -27,5 +27,11 @@
   "originalTextMissing": "この箇所の原文はありません — 章を選んでください",
   "cloudNoTerms": "用語がありません",
   "settingsServerSection": "サーバー",
-  "settingsSummaryLanguage": "要約の言語"
+  "settingsSummaryLanguage": "要約の言語",
+  "librarySearchHint": "作品または著者を検索",
+  "libraryAll": "すべて",
+  "libraryMyBooks": "マイブック",
+  "libraryMoreWorks": "その他の作品",
+  "libraryNoResults": "見つかりませんでした",
+  "libraryLoadingBook": "{title}を読み込んでいます…"
 }

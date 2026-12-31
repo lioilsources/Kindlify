@@ -27,5 +27,11 @@
   "originalTextMissing": "Pre toto miesto nie je text originálu — vyberte kapitolu",
   "cloudNoTerms": "Žiadne termíny",
   "settingsServerSection": "Server",
-  "settingsSummaryLanguage": "Jazyk súhrnov"
+  "settingsSummaryLanguage": "Jazyk súhrnov",
+  "librarySearchHint": "Hľadaj dielo alebo autora",
+  "libraryAll": "Všetko",
+  "libraryMyBooks": "Moje knihy",
+  "libraryMoreWorks": "Ďalšie diela",
+  "libraryNoResults": "Nič sa nenašlo",
+  "libraryLoadingBook": "Načítavam {title}…"
 }

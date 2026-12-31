@@ -27,5 +27,11 @@
   "originalTextMissing": "Для цього місця немає оригінального тексту — виберіть розділ",
   "cloudNoTerms": "Немає термінів",
   "settingsServerSection": "Сервер",
-  "settingsSummaryLanguage": "Мова підсумків"
+  "settingsSummaryLanguage": "Мова підсумків",
+  "librarySearchHint": "Пошук твору або автора",
+  "libraryAll": "Усі",
+  "libraryMyBooks": "Мої книги",
+  "libraryMoreWorks": "Інші твори",
+  "libraryNoResults": "Нічого не знайдено",
+  "libraryLoadingBook": "Завантаження: {title}…"
 }

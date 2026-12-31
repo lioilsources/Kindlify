@@ -27,5 +27,11 @@
   "originalTextMissing": "No hay texto original para este pasaje — elige un capítulo",
   "cloudNoTerms": "No hay términos",
   "settingsServerSection": "Servidor",
-  "settingsSummaryLanguage": "Idioma de los resúmenes"
+  "settingsSummaryLanguage": "Idioma de los resúmenes",
+  "librarySearchHint": "Busca una obra o un autor",
+  "libraryAll": "Todo",
+  "libraryMyBooks": "Mis libros",
+  "libraryMoreWorks": "Más obras",
+  "libraryNoResults": "No se encontró nada",
+  "libraryLoadingBook": "Cargando {title}…"
 }

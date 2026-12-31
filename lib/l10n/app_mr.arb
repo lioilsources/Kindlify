@@ -27,5 +27,11 @@
   "originalTextMissing": "या भागाचा मूळ मजकूर नाही — एखादा अध्याय निवडा",
   "cloudNoTerms": "संज्ञा नाहीत",
   "settingsServerSection": "सर्व्हर",
-  "settingsSummaryLanguage": "सारांशांची भाषा"
+  "settingsSummaryLanguage": "सारांशांची भाषा",
+  "librarySearchHint": "कलाकृती किंवा लेखक शोधा",
+  "libraryAll": "सर्व",
+  "libraryMyBooks": "माझी पुस्तके",
+  "libraryMoreWorks": "आणखी कलाकृती",
+  "libraryNoResults": "काहीही सापडले नाही",
+  "libraryLoadingBook": "{title} लोड होत आहे…"
 }

@@ -99,4 +99,24 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Jazyk súhrnov';
+
+  @override
+  String get librarySearchHint => 'Hľadaj dielo alebo autora';
+
+  @override
+  String get libraryAll => 'Všetko';
+
+  @override
+  String get libraryMyBooks => 'Moje knihy';
+
+  @override
+  String get libraryMoreWorks => 'Ďalšie diela';
+
+  @override
+  String get libraryNoResults => 'Nič sa nenašlo';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Načítavam $title…';
+  }
 }

@@ -27,5 +27,11 @@
   "originalTextMissing": "Brak tekstu oryginału dla tego fragmentu — wybierz rozdział",
   "cloudNoTerms": "Brak terminów",
   "settingsServerSection": "Serwer",
-  "settingsSummaryLanguage": "Język podsumowań"
+  "settingsSummaryLanguage": "Język podsumowań",
+  "librarySearchHint": "Szukaj dzieła lub autora",
+  "libraryAll": "Wszystkie",
+  "libraryMyBooks": "Moje książki",
+  "libraryMoreWorks": "Więcej dzieł",
+  "libraryNoResults": "Nic nie znaleziono",
+  "libraryLoadingBook": "Wczytywanie: {title}…"
 }

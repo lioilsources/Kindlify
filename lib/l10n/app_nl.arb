@@ -27,5 +27,11 @@
   "originalTextMissing": "Geen originele tekst voor deze passage — kies een hoofdstuk",
   "cloudNoTerms": "Geen termen",
   "settingsServerSection": "Server",
-  "settingsSummaryLanguage": "Taal van de samenvattingen"
+  "settingsSummaryLanguage": "Taal van de samenvattingen",
+  "librarySearchHint": "Zoek een werk of auteur",
+  "libraryAll": "Alles",
+  "libraryMyBooks": "Mijn boeken",
+  "libraryMoreWorks": "Meer werken",
+  "libraryNoResults": "Niets gevonden",
+  "libraryLoadingBook": "{title} wordt geladen…"
 }

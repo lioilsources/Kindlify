@@ -27,5 +27,11 @@
   "originalTextMissing": "Nessun testo originale per questo passo — scegli un capitolo",
   "cloudNoTerms": "Nessun termine",
   "settingsServerSection": "Server",
-  "settingsSummaryLanguage": "Lingua dei riassunti"
+  "settingsSummaryLanguage": "Lingua dei riassunti",
+  "librarySearchHint": "Cerca un’opera o un autore",
+  "libraryAll": "Tutto",
+  "libraryMyBooks": "I miei libri",
+  "libraryMoreWorks": "Altre opere",
+  "libraryNoResults": "Nessun risultato",
+  "libraryLoadingBook": "Caricamento di {title}…"
 }

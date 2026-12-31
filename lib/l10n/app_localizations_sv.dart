@@ -99,4 +99,24 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Sammanfattningarnas språk';
+
+  @override
+  String get librarySearchHint => 'Sök efter verk eller författare';
+
+  @override
+  String get libraryAll => 'Alla';
+
+  @override
+  String get libraryMyBooks => 'Mina böcker';
+
+  @override
+  String get libraryMoreWorks => 'Fler verk';
+
+  @override
+  String get libraryNoResults => 'Inga träffar';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Laddar $title…';
+  }
 }

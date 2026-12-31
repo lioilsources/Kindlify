@@ -100,4 +100,24 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'Taal van de samenvattingen';
+
+  @override
+  String get librarySearchHint => 'Zoek een werk of auteur';
+
+  @override
+  String get libraryAll => 'Alles';
+
+  @override
+  String get libraryMyBooks => 'Mijn boeken';
+
+  @override
+  String get libraryMoreWorks => 'Meer werken';
+
+  @override
+  String get libraryNoResults => 'Niets gevonden';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return '$title wordt geladen…';
+  }
 }

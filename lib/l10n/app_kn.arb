@@ -27,5 +27,11 @@
   "originalTextMissing": "ಈ ಭಾಗಕ್ಕೆ ಮೂಲ ಪಠ್ಯವಿಲ್ಲ — ಒಂದು ಅಧ್ಯಾಯ ಆಯ್ಕೆಮಾಡಿ",
   "cloudNoTerms": "ಯಾವುದೇ ಪದಗಳಿಲ್ಲ",
   "settingsServerSection": "ಸರ್ವರ್",
-  "settingsSummaryLanguage": "ಸಾರಾಂಶಗಳ ಭಾಷೆ"
+  "settingsSummaryLanguage": "ಸಾರಾಂಶಗಳ ಭಾಷೆ",
+  "librarySearchHint": "ಕೃತಿ ಅಥವಾ ಲೇಖಕರನ್ನು ಹುಡುಕಿ",
+  "libraryAll": "ಎಲ್ಲಾ",
+  "libraryMyBooks": "ನನ್ನ ಪುಸ್ತಕಗಳು",
+  "libraryMoreWorks": "ಇನ್ನಷ್ಟು ಕೃತಿಗಳು",
+  "libraryNoResults": "ಏನೂ ಸಿಗಲಿಲ್ಲ",
+  "libraryLoadingBook": "{title} ಲೋಡ್ ಆಗುತ್ತಿದೆ…"
 }

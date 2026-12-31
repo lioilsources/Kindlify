@@ -27,5 +27,11 @@
   "originalTextMissing": "इस अंश का मूल पाठ नहीं है — कोई अध्याय चुनें",
   "cloudNoTerms": "कोई शब्द नहीं",
   "settingsServerSection": "सर्वर",
-  "settingsSummaryLanguage": "सारांश की भाषा"
+  "settingsSummaryLanguage": "सारांश की भाषा",
+  "librarySearchHint": "कोई रचना या लेखक खोजें",
+  "libraryAll": "सभी",
+  "libraryMyBooks": "मेरी किताबें",
+  "libraryMoreWorks": "और रचनाएँ",
+  "libraryNoResults": "कुछ नहीं मिला",
+  "libraryLoadingBook": "{title} लोड हो रहा है…"
 }

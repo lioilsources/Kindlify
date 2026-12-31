@@ -97,4 +97,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => '요약 언어';
+
+  @override
+  String get librarySearchHint => '작품이나 저자 검색';
+
+  @override
+  String get libraryAll => '전체';
+
+  @override
+  String get libraryMyBooks => '내 책';
+
+  @override
+  String get libraryMoreWorks => '더 많은 작품';
+
+  @override
+  String get libraryNoResults => '검색 결과가 없습니다';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return '$title 불러오는 중…';
+  }
 }

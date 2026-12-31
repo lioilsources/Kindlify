@@ -99,4 +99,24 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'خلاصوں کی زبان';
+
+  @override
+  String get librarySearchHint => 'کوئی تصنیف یا مصنف تلاش کریں';
+
+  @override
+  String get libraryAll => 'سب';
+
+  @override
+  String get libraryMyBooks => 'میری کتابیں';
+
+  @override
+  String get libraryMoreWorks => 'مزید تصانیف';
+
+  @override
+  String get libraryNoResults => 'کچھ نہیں ملا';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return '$title لوڈ ہو رہی ہے…';
+  }
 }

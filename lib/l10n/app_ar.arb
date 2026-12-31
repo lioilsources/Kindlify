@@ -27,5 +27,11 @@
   "originalTextMissing": "لا يوجد نص أصلي لهذا المقطع — اختر فصلًا",
   "cloudNoTerms": "لا توجد مصطلحات",
   "settingsServerSection": "الخادم",
-  "settingsSummaryLanguage": "لغة الملخصات"
+  "settingsSummaryLanguage": "لغة الملخصات",
+  "librarySearchHint": "ابحث عن عمل أو مؤلف",
+  "libraryAll": "الكل",
+  "libraryMyBooks": "كتبي",
+  "libraryMoreWorks": "المزيد من الأعمال",
+  "libraryNoResults": "لم يُعثر على شيء",
+  "libraryLoadingBook": "جارٍ تحميل {title}…"
 }

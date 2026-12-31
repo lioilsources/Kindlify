@@ -27,5 +27,11 @@
   "originalTextMissing": "Nu există text original pentru acest pasaj — alegeți un capitol",
   "cloudNoTerms": "Niciun termen",
   "settingsServerSection": "Server",
-  "settingsSummaryLanguage": "Limba rezumatelor"
+  "settingsSummaryLanguage": "Limba rezumatelor",
+  "librarySearchHint": "Caută o operă sau un autor",
+  "libraryAll": "Toate",
+  "libraryMyBooks": "Cărțile mele",
+  "libraryMoreWorks": "Mai multe opere",
+  "libraryNoResults": "Nu s-a găsit nimic",
+  "libraryLoadingBook": "Se încarcă {title}…"
 }

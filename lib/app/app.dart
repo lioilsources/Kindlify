@@ -13,6 +13,7 @@ class KindlifyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      debugShowCheckedModeBanner: false,
       theme: buildTheme(),
       darkTheme: buildTheme(dark: true),
       themeMode: ThemeMode.system,

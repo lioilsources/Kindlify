@@ -27,5 +27,11 @@
   "originalTextMissing": "Ingen originaltext för det här stället — välj ett kapitel",
   "cloudNoTerms": "Inga termer",
   "settingsServerSection": "Server",
-  "settingsSummaryLanguage": "Sammanfattningarnas språk"
+  "settingsSummaryLanguage": "Sammanfattningarnas språk",
+  "librarySearchHint": "Sök efter verk eller författare",
+  "libraryAll": "Alla",
+  "libraryMyBooks": "Mina böcker",
+  "libraryMoreWorks": "Fler verk",
+  "libraryNoResults": "Inga träffar",
+  "libraryLoadingBook": "Laddar {title}…"
 }

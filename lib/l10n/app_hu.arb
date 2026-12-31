@@ -27,5 +27,11 @@
   "originalTextMissing": "Ehhez a részhez nincs eredeti szöveg — válasszon fejezetet",
   "cloudNoTerms": "Nincsenek kifejezések",
   "settingsServerSection": "Szerver",
-  "settingsSummaryLanguage": "Az összefoglalók nyelve"
+  "settingsSummaryLanguage": "Az összefoglalók nyelve",
+  "librarySearchHint": "Keress művet vagy szerzőt",
+  "libraryAll": "Mind",
+  "libraryMyBooks": "Saját könyveim",
+  "libraryMoreWorks": "További művek",
+  "libraryNoResults": "Nincs találat",
+  "libraryLoadingBook": "{title} betöltése…"
 }

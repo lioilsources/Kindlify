@@ -99,4 +99,24 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => 'সারাংশের ভাষা';
+
+  @override
+  String get librarySearchHint => 'কোনো রচনা বা লেখক খুঁজুন';
+
+  @override
+  String get libraryAll => 'সব';
+
+  @override
+  String get libraryMyBooks => 'আমার বই';
+
+  @override
+  String get libraryMoreWorks => 'আরও রচনা';
+
+  @override
+  String get libraryNoResults => 'কিছু পাওয়া যায়নি';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return '$title লোড হচ্ছে…';
+  }
 }

@@ -27,5 +27,11 @@
   "originalTextMissing": "Za to mesto ni izvirnega besedila — izberite poglavje",
   "cloudNoTerms": "Ni izrazov",
   "settingsServerSection": "Strežnik",
-  "settingsSummaryLanguage": "Jezik povzetkov"
+  "settingsSummaryLanguage": "Jezik povzetkov",
+  "librarySearchHint": "Poišči delo ali avtorja",
+  "libraryAll": "Vse",
+  "libraryMyBooks": "Moje knjige",
+  "libraryMoreWorks": "Več del",
+  "libraryNoResults": "Ni zadetkov",
+  "libraryLoadingBook": "Nalaganje: {title}…"
 }

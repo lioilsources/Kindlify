@@ -97,4 +97,24 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsSummaryLanguage => '要約の言語';
+
+  @override
+  String get librarySearchHint => '作品または著者を検索';
+
+  @override
+  String get libraryAll => 'すべて';
+
+  @override
+  String get libraryMyBooks => 'マイブック';
+
+  @override
+  String get libraryMoreWorks => 'その他の作品';
+
+  @override
+  String get libraryNoResults => '見つかりませんでした';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return '$titleを読み込んでいます…';
+  }
 }

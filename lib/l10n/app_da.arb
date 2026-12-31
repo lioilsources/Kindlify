@@ -27,5 +27,11 @@
   "originalTextMissing": "Ingen originaltekst til denne passage — vælg et kapitel",
   "cloudNoTerms": "Ingen termer",
   "settingsServerSection": "Server",
-  "settingsSummaryLanguage": "Resuméernes sprog"
+  "settingsSummaryLanguage": "Resuméernes sprog",
+  "librarySearchHint": "Søg efter værk eller forfatter",
+  "libraryAll": "Alle",
+  "libraryMyBooks": "Mine bøger",
+  "libraryMoreWorks": "Flere værker",
+  "libraryNoResults": "Intet fundet",
+  "libraryLoadingBook": "Indlæser {title}…"
 }

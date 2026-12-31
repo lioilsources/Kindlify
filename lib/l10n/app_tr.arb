@@ -27,5 +27,11 @@
   "originalTextMissing": "Bu bölüm için orijinal metin yok — bir bölüm seçin",
   "cloudNoTerms": "Terim yok",
   "settingsServerSection": "Sunucu",
-  "settingsSummaryLanguage": "Özetlerin dili"
+  "settingsSummaryLanguage": "Özetlerin dili",
+  "librarySearchHint": "Eser veya yazar ara",
+  "libraryAll": "Tümü",
+  "libraryMyBooks": "Kitaplarım",
+  "libraryMoreWorks": "Diğer eserler",
+  "libraryNoResults": "Hiçbir şey bulunamadı",
+  "libraryLoadingBook": "{title} yükleniyor…"
 }

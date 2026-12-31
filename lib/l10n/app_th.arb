@@ -27,5 +27,11 @@
   "originalTextMissing": "ไม่มีต้นฉบับสำหรับตอนนี้ — เลือกบท",
   "cloudNoTerms": "ไม่มีคำ",
   "settingsServerSection": "เซิร์ฟเวอร์",
-  "settingsSummaryLanguage": "ภาษาของบทสรุป"
+  "settingsSummaryLanguage": "ภาษาของบทสรุป",
+  "librarySearchHint": "ค้นหาผลงานหรือผู้เขียน",
+  "libraryAll": "ทั้งหมด",
+  "libraryMyBooks": "หนังสือของฉัน",
+  "libraryMoreWorks": "ผลงานเพิ่มเติม",
+  "libraryNoResults": "ไม่พบสิ่งที่ค้นหา",
+  "libraryLoadingBook": "กำลังโหลด {title}…"
 }

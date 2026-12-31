@@ -13,8 +13,10 @@ flutter run -d android
 flutter run -d macos
 flutter build ios
 flutter build apk
-flutter analyze
+flutter analyze --no-fatal-infos   # gate spolu s `flutter test`, totéž běží v CI (.github/workflows/ci.yml)
+flutter test
 ```
+Integrační testy: `integration_test/` (`verify_flow_test.dart`, `screenshots_test.dart`), postup na macOS v `.claude/skills/verify/SKILL.md`.
 
 ## Architecture
 
@@ -41,6 +43,10 @@ Texts come from the WorldLibraryProject corpus (`$DEV_ROOT/WorldLibraryProject`,
 - How to export, what to check and when a work is good enough to ship: `PLAN-kindlify-bundles.md` in WorldLibraryProject.
 - The library list comes from `assets/bundles/index.json`. `rag/kindlify_sync.py` (WorldLibraryProject) exports every work the librarian has finished enriching, rewrites only bundles whose `pipelineVersion` changed, and regenerates the index — so the library grows without Dart changes. `pubspec.yaml` ships the whole `assets/bundles/` directory.
 - `dao_de_jing.json` and `analects.json` are hand-written demos (`pipelineVersion: demo-*`) that the integration test relies on; exported bundles are named after the corpus id (`zh_daodejing.json`) and never overwrite them.
+
+## Covers
+
+Knihovna je mřížka obálek s hledáním a filtrem jazyka (`lib/features/library/`); `assets/covers/` má dřevorytovou obálku pro každé dílo z `index.json` (400×600 WebP; text kreslí Flutter, ne model). Zadání a rozhodnutí: `PLAN-covers.md`.
 
 ## Key Feature
 

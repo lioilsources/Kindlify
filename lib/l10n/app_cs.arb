@@ -6,7 +6,9 @@
   "cloudMoreWords": "+{count} dalších",
   "@cloudMoreWords": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
   "cloudSearchHint": "Hledat termíny...",
@@ -21,5 +23,45 @@
   "settingsLocale": "Jazyk",
   "settingsLocaleCs": "Čeština",
   "settingsLocaleEn": "Angličtina",
-  "readerZoomOutHint": "Přiblíž pro zoom-out"
+  "readerZoomOutHint": "Přiblíž pro zoom-out",
+  "errorMessage": "Chyba: {message}",
+  "libraryLoadBook": "Načíst {title}",
+  "navClear": "Zrušit",
+  "readerShowSummary": "Souhrn",
+  "readerShowOriginal": "Originál",
+  "summaryPickBook": "Vyberte knihu pro začátek",
+  "summaryUnavailable": "Souhrn není k dispozici",
+  "originalTextMissing": "Text originálu u tohoto místa není — vyberte kapitolu",
+  "cloudNoTerms": "Žádné termíny",
+  "settingsServerSection": "Server",
+  "settingsSummaryLanguage": "Jazyk souhrnů",
+  "librarySearchHint": "Hledat dílo nebo autora",
+  "libraryAll": "Vše",
+  "libraryMyBooks": "Moje knihy",
+  "libraryMoreWorks": "Další díla",
+  "libraryNoResults": "Nic nenalezeno",
+  "libraryLoadingBook": "Načítám {title}…",
+  "@librarySearchHint": {
+    "description": "Library search field hint."
+  },
+  "@libraryAll": {
+    "description": "Language filter chip that shows all works."
+  },
+  "@libraryMyBooks": {
+    "description": "Library section header: books already downloaded."
+  },
+  "@libraryMoreWorks": {
+    "description": "Library section header: works not yet downloaded."
+  },
+  "@libraryNoResults": {
+    "description": "Shown when the library search matches nothing."
+  },
+  "@libraryLoadingBook": {
+    "description": "Snackbar while a bundled book loads; {title} is the book title (content, not translated).",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  }
 }

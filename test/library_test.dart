@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kindlify/features/library/domain/catalog_entry.dart';
 import 'package:kindlify/features/library/presentation/book_cover.dart';
 import 'package:kindlify/features/library/presentation/library_screen.dart';
+import 'package:kindlify/l10n/app_localizations.dart';
 
 const _catalog = [
   CatalogEntry(
@@ -36,7 +37,12 @@ Future<void> pumpLibrary(WidgetTester tester) async {
         localBooksProvider.overrideWith((ref) async => []),
         bundledBooksProvider.overrideWith((ref) async => _catalog),
       ],
-      child: const MaterialApp(home: LibraryScreen()),
+      child: const MaterialApp(
+        locale: Locale('cs'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: LibraryScreen(),
+      ),
     ),
   );
   await tester.pumpAndSettle();

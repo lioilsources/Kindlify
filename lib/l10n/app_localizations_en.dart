@@ -61,4 +61,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readerZoomOutHint => 'Pinch to zoom out';
+
+  @override
+  String errorMessage(String message) {
+    return 'Error: $message';
+  }
+
+  @override
+  String libraryLoadBook(String title) {
+    return 'Load $title';
+  }
+
+  @override
+  String get navClear => 'Clear';
+
+  @override
+  String get readerShowSummary => 'Summary';
+
+  @override
+  String get readerShowOriginal => 'Original';
+
+  @override
+  String get summaryPickBook => 'Select a book to begin';
+
+  @override
+  String get summaryUnavailable => 'Summary not available';
+
+  @override
+  String get originalTextMissing =>
+      'No original text for this passage — choose a chapter';
+
+  @override
+  String get cloudNoTerms => 'No terms';
+
+  @override
+  String get settingsServerSection => 'Server';
+
+  @override
+  String get settingsSummaryLanguage => 'Summary language';
+
+  @override
+  String get librarySearchHint => 'Search for a work or author';
+
+  @override
+  String get libraryAll => 'All';
+
+  @override
+  String get libraryMyBooks => 'My books';
+
+  @override
+  String get libraryMoreWorks => 'More works';
+
+  @override
+  String get libraryNoResults => 'Nothing found';
+
+  @override
+  String libraryLoadingBook(String title) {
+    return 'Loading $title…';
+  }
 }

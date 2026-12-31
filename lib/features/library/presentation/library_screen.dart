@@ -7,6 +7,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../core/database/app_database.dart';
 import '../../reader/data/bundle_loader.dart';
 import '../../reader/domain/reader_notifier.dart';
+import '../../../l10n/app_localizations.dart';
 import '../domain/catalog_entry.dart';
 import 'book_cover.dart';
 
@@ -84,7 +85,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Kindlify'),
+        title: Text(AppLocalizations.of(context).appTitle),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(64),
           child: Padding(
@@ -94,12 +95,12 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
               controller: _search,
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
-                hintText: 'Hledat dílo nebo autora',
+                hintText: AppLocalizations.of(context).librarySearchHint,
                 prefixIcon: const Icon(Icons.search),
                 suffixIcon: _query.isEmpty
                     ? null
                     : IconButton(
-                        tooltip: 'Smazat',
+                        tooltip: AppLocalizations.of(context).navClear,
                         icon: const Icon(Icons.close),
                         onPressed: () {
                           _search.clear();
@@ -119,7 +120,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       body: booksAsync.when(
         data: (books) => _buildLibrary(context, books, catalog),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Chyba: $e')),
+        error: (e, _) => Center(
+          child: Text(AppLocalizations.of(context).errorMessage('$e')),
+        ),
       ),
     );
   }
@@ -174,7 +177,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 children: [
-                  _languageChip(null, 'Vše', catalog.length),
+                  _languageChip(null, AppLocalizations.of(context).libraryAll, catalog.length),
                   for (final (code, n) in languages)
                     _languageChip(code, languageName(code), n),
                 ],
@@ -182,7 +185,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             ),
           ),
         if (mine.isNotEmpty) ...[
-          _header(context, 'Moje knihy'),
+          _header(context, AppLocalizations.of(context).libraryMyBooks),
           SliverPadding(
             padding: pad,
             sliver: SliverGrid.builder(
@@ -206,7 +209,9 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
         ],
         _header(
           context,
-          books.isEmpty ? 'Knihovna' : 'Další díla',
+          books.isEmpty
+              ? AppLocalizations.of(context).libraryTitle
+              : AppLocalizations.of(context).libraryMoreWorks,
           trailing: '${rest.length}',
         ),
         if (rest.isEmpty)
@@ -214,7 +219,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
             child: Padding(
               padding: const EdgeInsets.all(32),
               child: Text(
-                'Nic nenalezeno',
+                AppLocalizations.of(context).libraryNoResults,
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -299,9 +304,10 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
 
   Future<void> _loadBundled(CatalogEntry entry) async {
     final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context);
     messenger.showSnackBar(
       SnackBar(
-        content: Text('Načítám ${entry.label}…'),
+        content: Text(l10n.libraryLoadingBook(entry.label)),
         duration: const Duration(seconds: 10),
       ),
     );
@@ -312,7 +318,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> {
       if (mounted) _open(entry.slug);
     } catch (e) {
       messenger.hideCurrentSnackBar();
-      messenger.showSnackBar(SnackBar(content: Text('Chyba: $e')));
+      messenger.showSnackBar(SnackBar(content: Text(l10n.errorMessage('$e'))));
     }
   }
 }
